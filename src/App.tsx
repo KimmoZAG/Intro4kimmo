@@ -83,7 +83,7 @@ const profile = {
   repo: "https://github.com/KimmoZAG/Intro4kimmo",
   photo: `${import.meta.env.BASE_URL}profile-photo.png`,
   summary:
-    "我关注智能体记忆、大模型KV缓存、推理编排与效能。参与国家科技重大专项子课题、国家自然科学基金项目和华为合作项目，负责从系统设计到工程落地的全栈研发工作。",
+    "关注智能体记忆、大模型KV缓存、推理编排与效能。深度参与过国家科技重大专项子课题、国家自然科学基金项目和华为合作项目，负责从系统设计到工程落地的全栈研发工作。",
 }
 
 // Rotating role keywords shown under the name with a typing effect.
@@ -293,7 +293,7 @@ const honors = [
   "2025 服务计算技术与系统教育部重点实验室一等奖学金",
   "2024 华中科技大学校级学业二等奖学金",
   "2023 重庆邮电大学三好学生、科研先进个人",
-  "2022 MathorCup 高校大数据挑战赛国家三等奖、数学建模挑战赛国家二等奖",
+  "2022 MathorCup 数学建模挑战赛国家二等奖",
   "2022 中国国际“互联网+”大学生创新创业大赛省级银奖",
   "2022 蓝桥杯软件和信息技术专业人才大赛省级二等奖",
   "2021 MathorCup 高校数学建模挑战赛全国三等奖",
@@ -817,8 +817,8 @@ function App() {
                   <Cpu className="size-4" aria-hidden="true" />
                   Tech Stack
                 </div>
-                <p className="mt-3 text-base font-black leading-6 text-slate-950 dark:text-white">Python / C++ / JAVA</p>
-                <p className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-300">Vibe coding · Skill · Agent</p>
+                <p className="mt-3 text-base font-black leading-6 text-slate-950 dark:text-white">Python / C++ / Java</p>
+                <p className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-300">Loop Code · Harness· Skill · Workflow Agent</p>
               </div>
             </div>
           </div>

@@ -4,6 +4,7 @@ export type Link = {
 }
 
 export type Project = {
+  id?: string
   group: "llm" | "storage" | "vision"
   name: string
   subtitle: string
@@ -27,18 +28,21 @@ const neuroMemPaper = { label: "论文", href: "https://proceedings.mlr.press/v3
 const sagePaper = { label: "论文", href: "https://proceedings.mlr.press/v306/liu26co.html" }
 const candorCode = { label: "评测代码", href: "https://github.com/CGCL-codes/CANDOR-Bench" }
 
-export const internship = {
-  name: "数据流转与缓存优化",
-  period: "2026.05 — 2026.10",
-  summary: "参与数据基础设施研发，优化批量同步、跨地域分发和计算作业的数据准备。",
-  work: [
-    { focus: "文件同步", description: "合并小文件任务，在 TB 级同步场景中将单批耗时缩短约 91%。" },
-    { focus: "跨地域传输", description: "基于 PB 级传输样本估算，优化后可减少约 9% 的重复流量。" },
-    { focus: "缓存预热", description: "缓存命中率提升约 16%，端到端提速约 12%。" },
-  ],
-}
-
 export const projects: Project[] = [
+  {
+    id: "transfer",
+    group: "storage",
+    name: "数据流转与缓存优化",
+    subtitle: "分布式数据基础设施",
+    context: "腾讯实习",
+    period: "2026.05 — 2026.10",
+    summary: "优化批量同步、跨地域分发和缓存预热，缩短计算作业的数据准备时间。",
+    details: [
+      "合并小文件任务，在 TB 级同步场景中将单批耗时缩短约 91%。",
+      "基于 PB 级传输样本估算，优化后可减少约 9% 的重复流量。",
+      "缓存命中率提升约 16%，端到端提速约 12%。",
+    ],
+  },
   {
     group: "llm",
     name: "NeuroMem",

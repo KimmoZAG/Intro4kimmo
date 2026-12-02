@@ -1,6 +1,6 @@
-import { useEffect, useState } from "react"
-import { Github, House, Mail, Moon, Sun } from "lucide-react"
-import { education, honors, internship, profile, projects, publications, skills } from "./portfolio"
+import { useEffect, useRef, useState } from "react"
+import { Github, House, Mail, Moon, Plus, Sun, X } from "lucide-react"
+import { education, honors, profile, projects, publications, skills } from "./portfolio"
 import type { Link, Project } from "./portfolio"
 import "./App.css"
 
@@ -58,44 +58,97 @@ function useActiveSection() {
   return active
 }
 
-function ProjectDetails({ items }: { items: string[] }) {
-  return (
-    <details className="project-details">
-      <summary>技术细节<span className="details-mark" aria-hidden="true" /></summary>
-      <ul>
-        {items.map((item) => <li key={item}>{item}</li>)}
-      </ul>
-    </details>
-  )
-}
-
-function ProjectLinks({ links }: { links: Link[] }) {
+function ProjectLinks({ links, projectName }: { links: Link[]; projectName: string }) {
   return (
     <div className="project-links">
       {links.map(({ label, href }) => (
-        <a key={href} href={href} target="_blank" rel="noreferrer">{label}</a>
+        <a key={href} href={href} target="_blank" rel="noreferrer" aria-label={`${projectName} ${label}`}>{label}</a>
       ))}
     </div>
   )
 }
 
-function ProjectCard({ project }: { project: Project }) {
+function ProjectCard({ project, onOpen }: { project: Project; onOpen: (project: Project) => void }) {
   return (
-    <article className="project-card">
+    <article id={project.id} className="project-card">
       <p className="period">{project.period}</p>
       <h3>{project.name}</h3>
       <p className="project-subtitle">{project.subtitle}</p>
       <p className="project-context">{project.context}</p>
       <p className="project-summary">{project.summary}</p>
-      {project.links && <ProjectLinks links={project.links} />}
-      <ProjectDetails items={project.details} />
+      <div className="project-card-footer">
+        {project.links && <ProjectLinks links={project.links} projectName={project.name} />}
+        <button
+          className="project-card-trigger"
+          type="button"
+          aria-haspopup="dialog"
+          aria-controls="project-dialog"
+          aria-label={`查看 ${project.name} 详情`}
+          onClick={(event) => {
+            event.currentTarget.focus({ preventScroll: true })
+            onOpen(project)
+          }}
+        >
+          <Plus size={16} aria-hidden="true" />查看详情
+        </button>
+      </div>
     </article>
+  )
+}
+
+function ProjectDialog({ project, onClose }: { project: Project | null; onClose: () => void }) {
+  const dialogRef = useRef<HTMLDialogElement>(null)
+
+  useEffect(() => {
+    const dialog = dialogRef.current
+    if (project && dialog && !dialog.open) dialog.showModal()
+  }, [project])
+
+  return (
+    <dialog
+      id="project-dialog"
+      className="project-dialog"
+      aria-labelledby="project-dialog-title"
+      aria-describedby="project-dialog-summary"
+      ref={dialogRef}
+      onClose={onClose}
+      onClick={(event) => {
+        if (event.target === event.currentTarget) event.currentTarget.close()
+      }}
+    >
+      {project && (
+        <div className="project-dialog-content">
+          <div className="project-dialog-header">
+            <div>
+              <p className="period">{project.period}</p>
+              <h2 id="project-dialog-title">{project.name}</h2>
+            </div>
+            <button
+              className="project-dialog-close"
+              type="button"
+              aria-label="关闭项目详情"
+              onClick={() => dialogRef.current?.close()}
+            >
+              <X size={20} aria-hidden="true" />
+            </button>
+          </div>
+          <p className="project-subtitle">{project.subtitle}</p>
+          <p className="project-context">{project.context}</p>
+          <p className="project-summary" id="project-dialog-summary">{project.summary}</p>
+          <ul className="project-dialog-details">
+            {project.details.map((item) => <li key={item}>{item}</li>)}
+          </ul>
+          {project.links && <ProjectLinks links={project.links} projectName={project.name} />}
+        </div>
+      )}
+    </dialog>
   )
 }
 
 function App() {
   const [isDark, setIsDark] = useState(() => document.documentElement.classList.contains("dark"))
   const [filter, setFilter] = useState("all")
+  const [activeProject, setActiveProject] = useState<Project | null>(null)
   const activeSection = useActiveSection()
 
   useEffect(() => {
@@ -179,25 +232,8 @@ function App() {
               ))}
             </div>
           </div>
-          {(filter === "all" || filter === "storage") && (
-            <article className="internship" id="transfer" aria-labelledby="transfer-title">
-              <div className="internship-copy">
-                <p className="internship-context">腾讯实习 <span className="period">{internship.period}</span></p>
-                <h3 id="transfer-title">{internship.name}</h3>
-                <p>{internship.summary}</p>
-              </div>
-              <dl className="internship-work">
-                {internship.work.map(({ focus, description }) => (
-                  <div key={focus}>
-                    <dt>{focus}</dt>
-                    <dd>{description}</dd>
-                  </div>
-                ))}
-              </dl>
-            </article>
-          )}
           <div className="project-grid">
-            {visibleProjects.map((project) => <ProjectCard key={project.name} project={project} />)}
+            {visibleProjects.map((project) => <ProjectCard key={project.name} project={project} onOpen={setActiveProject} />)}
           </div>
         </section>
 
@@ -277,6 +313,7 @@ function App() {
           <House size={18} aria-hidden="true" />返回首页
         </a>
       )}
+      <ProjectDialog project={activeProject} onClose={() => setActiveProject(null)} />
     </>
   )
 }

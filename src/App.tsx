@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react"
-import { Github, Mail, Moon, Sun } from "lucide-react"
+import { Github, House, Mail, Moon, Sun } from "lucide-react"
 import { education, honors, internship, profile, projects, publications, skills } from "./portfolio"
 import type { Link, Project } from "./portfolio"
 import "./App.css"
@@ -37,7 +37,7 @@ function useActiveSection() {
         setActive("contact")
         return
       }
-      const threshold = Math.min(innerHeight * 0.31, 218)
+      const threshold = Math.max(144, Math.min(innerHeight * 0.31, 218))
       const current = sections.find((section) => section.getBoundingClientRect().top <= threshold)
       setActive(current?.id ?? "profile")
     }
@@ -111,7 +111,16 @@ function App() {
 
   useEffect(() => {
     const id = window.location.hash.slice(1)
-    if (id) document.getElementById(id)?.scrollIntoView({ behavior: "instant" })
+    if (!id) return
+
+    const target = document.getElementById(id)
+    if (target) {
+      target.scrollIntoView({ behavior: "instant" })
+    } else {
+      // Give outdated project links a working destination.
+      window.history.replaceState(window.history.state, "", "#projects")
+      document.getElementById("projects")?.scrollIntoView({ behavior: "instant" })
+    }
   }, [])
 
   const visibleProjects = filter === "all" ? projects : projects.filter((project) => project.group === filter)
@@ -146,7 +155,7 @@ function App() {
               <span lang="en">{profile.englishName}</span>
             </h1>
             <p className="hero-summary">
-              我研究智能体记忆和大模型推理系统，曾在腾讯参与数据基础设施研发。
+              我研究智能体记忆和大模型推理系统，曾在腾讯参与传输系统研发。
             </p>
             <div className="actions">
               <a className="action action-primary" href="#projects">查看代表项目</a>
@@ -171,23 +180,20 @@ function App() {
             </div>
           </div>
           {(filter === "all" || filter === "storage") && (
-            <article className="internship" id="transfer">
-              <div className="internship-body">
-                <div className="internship-copy">
-                  <p className="internship-context">腾讯实习 <span className="period">{internship.period}</span></p>
-                  <h3>{internship.name}</h3>
-                  <p>{internship.summary}</p>
-                </div>
-                <dl className="internship-metrics">
-                  {internship.metrics.map(({ value, label }) => (
-                    <div key={label}>
-                      <dt>{label}</dt>
-                      <dd>{value}</dd>
-                    </div>
-                  ))}
-                </dl>
+            <article className="internship" id="transfer" aria-labelledby="transfer-title">
+              <div className="internship-copy">
+                <p className="internship-context">腾讯实习 <span className="period">{internship.period}</span></p>
+                <h3 id="transfer-title">{internship.name}</h3>
+                <p>{internship.summary}</p>
               </div>
-              <ProjectDetails items={internship.details} />
+              <dl className="internship-work">
+                {internship.work.map(({ focus, description }) => (
+                  <div key={focus}>
+                    <dt>{focus}</dt>
+                    <dd>{description}</dd>
+                  </div>
+                ))}
+              </dl>
             </article>
           )}
           <div className="project-grid">
@@ -264,11 +270,13 @@ function App() {
 
       <footer className="wrap site-footer">
         <p>© {new Date().getFullYear()} {profile.englishName}</p>
-        <div className="footer-links">
-          <a href={profile.repository} target="_blank" rel="noreferrer">本站源码</a>
-          <a href="#profile">回到顶部</a>
-        </div>
+        <a href={profile.repository} target="_blank" rel="noreferrer">本站源码</a>
       </footer>
+      {activeSection !== "profile" && (
+        <a className="home-return" href="#profile">
+          <House size={18} aria-hidden="true" />返回首页
+        </a>
+      )}
     </>
   )
 }

@@ -28,13 +28,13 @@ const sagePaper = { label: "论文", href: "https://proceedings.mlr.press/v306/l
 const candorCode = { label: "评测代码", href: "https://github.com/CGCL-codes/CANDOR-Bench" }
 
 export const internship = {
-  name: "传输系统",
+  name: "数据流转与缓存优化",
   period: "2026.05 — 2026.10",
-  summary: "参与分布式传输系统研发，优化大量小文件的同步效率，缩短计算作业的数据准备时间。",
+  summary: "参与数据基础设施研发，优化批量同步、跨地域分发和计算作业的数据准备。",
   work: [
-    { focus: "文件同步", description: "合并小文件同步任务，降低调度开销。" },
-    { focus: "跨地域传输", description: "优化数据分发流程，减少重复传输。" },
-    { focus: "缓存预热", description: "提前准备作业所需数据，缩短读取等待。" },
+    { focus: "文件同步", description: "合并小文件任务，在 TB 级同步场景中将单批耗时缩短约 91%。" },
+    { focus: "跨地域传输", description: "基于 PB 级传输样本估算，优化后可减少约 9% 的重复流量。" },
+    { focus: "缓存预热", description: "缓存命中率提升约 16%，端到端提速约 12%。" },
   ],
 }
 

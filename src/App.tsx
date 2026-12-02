@@ -155,7 +155,7 @@ function App() {
               <span lang="en">{profile.englishName}</span>
             </h1>
             <p className="hero-summary">
-              我研究智能体记忆和大模型推理系统，曾在腾讯参与传输系统研发。
+              我研究智能体记忆和大模型推理系统，曾在腾讯参与数据基础设施研发。
             </p>
             <div className="actions">
               <a className="action action-primary" href="#projects">查看代表项目</a>
